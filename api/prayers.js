@@ -27,16 +27,15 @@ module.exports = async function handler(req, res) {
 
     if (req.method === 'POST') {
       const { kind, name, zone, prayer } = req.body || {};
-      const zones = ['North East', 'North West', 'Central', 'East', 'West', 'Other'];
       if (!['prayer', 'wishlist'].includes(kind) ||
           typeof name !== 'string' || !name.trim() || name.trim().length > 48 ||
-          typeof prayer !== 'string' || !prayer.trim() || prayer.trim().length > 500 ||
-          !zones.includes(zone)) {
+          typeof zone !== 'string' || !zone.trim() || zone.trim().length > 48 ||
+          typeof prayer !== 'string' || !prayer.trim() || prayer.trim().length > 500) {
         return res.status(400).json({ error: 'Please check your name, zone, and prayer.' });
       }
       const response = await fetch(`${settings.url}/rest/v1/${TABLE}`, {
         method: 'POST', headers: { ...headers, Prefer: 'return=representation' },
-        body: JSON.stringify({ kind, name: name.trim(), zone, prayer: prayer.trim() }),
+        body: JSON.stringify({ kind, name: name.trim(), zone: zone.trim(), prayer: prayer.trim() }),
       });
       const body = await response.json();
       if (!response.ok) return res.status(response.status).json({ error: 'Could not save your prayer.' });
