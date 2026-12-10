@@ -86,9 +86,13 @@
       .wall-filter.active { border-color:#8a9d77; background:#344733; color:#fff1d0 }
       .wall-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; align-items:start; max-height:640px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#73806b #18241d; padding:8px 10px 14px }
       .wall-note { min-height:190px; padding:19px; color:#293328; background:#f1d98d; box-shadow:0 12px 24px #0003; transform:rotate(var(--tilt)); border-radius:2px 3px 14px 3px; overflow-wrap:anywhere }
-      .wall-note.color-peach { background:#f2c3a8 }
-      .wall-note.color-sage { background:#d0dfbb }
-      .wall-note.color-blue { background:#c5dce0 }
+      .wall-note.color-cranberry { background:#e8b1b9 }
+      .wall-note.color-evergreen { background:#c3d6b9 }
+      .wall-note.color-ice { background:#c5dce0 }
+      .wall-note.color-peppermint { background:#f0b3aa }
+      .wall-note.color-holly { background:#d7e5c2 }
+      .wall-note.color-snow { background:#f3ead4 }
+      .wall-note.color-mint { background:#c7dfd2 }
       .wall-note.is-shuffling { animation:wall-shuffle .42s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(min(var(--card-index),12) * 22ms) }
       @keyframes wall-shuffle { from { opacity:.45; transform:translateY(15px) rotate(calc(var(--tilt) - 2deg)) scale(.96) } to { opacity:1; transform:rotate(var(--tilt)) scale(1) } }
       .wall-note-top { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:15px }
@@ -195,7 +199,7 @@
         {id:'s4',kind:'prayer',name:'A friend',zone:'West',prayer:'For health, rest, and little moments of joy for the people I love.'},
         {id:'s5',kind:'wishlist',name:'Someone from Central',zone:'Central',prayer:'I wish for courage to take the next step, even when the way ahead feels uncertain.'}
       ];
-      const notePalette=['gold','peach','sage','blue'];
+      const notePalette=['gold','cranberry','evergreen','ice','peppermint','holly','snow','mint'];
       const noteColors=new Map();
       let activeFilter='all';
       let zoneSearch='';
