@@ -84,7 +84,7 @@
       .wall-search { width:min(100%,280px) }
       .wall-filter { border:1px solid #405247; border-radius:99px; padding:8px 14px; background:#17241d; color:#c2ccbf; font-size:12px }
       .wall-filter.active { border-color:#8a9d77; background:#344733; color:#fff1d0 }
-      .wall-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; align-items:start }
+      .wall-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; align-items:start; max-height:640px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#73806b #18241d; padding:8px 10px 14px }
       .wall-note { min-height:190px; padding:19px; color:#293328; background:#f1d98d; box-shadow:0 12px 24px #0003; transform:rotate(var(--tilt)); border-radius:2px 3px 14px 3px; overflow-wrap:anywhere }
       .wall-note:nth-child(4n+2) { background:#f2c3a8 }
       .wall-note:nth-child(4n+3) { background:#d0dfbb }
