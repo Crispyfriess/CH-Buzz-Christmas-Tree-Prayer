@@ -2,9 +2,9 @@ const TABLE = 'prayers';
 
 function config() {
   const url = process.env.SUPABASE_URL;
-  const key = process.env.SUPABASE_ANON_KEY;
+  const key = process.env.SUPABASE_PUBLISHABLE_KEY || process.env.SUPABASE_ANON_KEY;
   if (!url || !key) return null;
-  return { url: url.replace(/\/$/, ''), key };
+  return { url: url.replace(/\/$/, ''), key, isPublishable: key.startsWith('sb_publishable_') };
 }
 
 module.exports = async function handler(req, res) {
@@ -13,9 +13,9 @@ module.exports = async function handler(req, res) {
 
   const headers = {
     apikey: settings.key,
-    Authorization: `Bearer ${settings.key}`,
     'Content-Type': 'application/json',
   };
+  if (!settings.isPublishable) headers.Authorization = `Bearer ${settings.key}`;
 
   try {
     if (req.method === 'GET') {
