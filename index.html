@@ -79,7 +79,9 @@
       .wall-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:20px }
       .wall-head h2 { margin:5px 0 4px; font-size:22px }
       .wall-head p { color:var(--muted); font-size:13px; margin:0 }
-      .wall-filters { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap }
+      .wall-controls { display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap }
+      .wall-filters { display:flex; gap:8px; flex-wrap:wrap }
+      .wall-search { width:min(100%,280px) }
       .wall-filter { border:1px solid #405247; border-radius:99px; padding:8px 14px; background:#17241d; color:#c2ccbf; font-size:12px }
       .wall-filter.active { border-color:#8a9d77; background:#344733; color:#fff1d0 }
       .wall-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; align-items:start }
@@ -167,10 +169,13 @@
       </main>
       <section class="card wall-section" aria-labelledby="wall-heading">
         <div class="wall-head"><div><div class="board-kicker">Shared hopes</div><h2 id="wall-heading">The prayer &amp; wish wall</h2><p>Every note is part of our growing community tree.</p></div><span class="live-pill">✦ &nbsp;<span id="wall-total">0 NOTES</span></span></div>
-        <div class="wall-filters" role="group" aria-label="Filter community notes">
-          <button type="button" class="wall-filter active" data-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="wall-filter" data-filter="prayer" aria-pressed="false">Prayers</button>
-          <button type="button" class="wall-filter" data-filter="wishlist" aria-pressed="false">Wishes</button>
+        <div class="wall-controls">
+          <div class="wall-filters" role="group" aria-label="Filter community notes">
+            <button type="button" class="wall-filter active" data-filter="all" aria-pressed="true">All</button>
+            <button type="button" class="wall-filter" data-filter="prayer" aria-pressed="false">Prayers</button>
+            <button type="button" class="wall-filter" data-filter="wishlist" aria-pressed="false">Wishes</button>
+          </div>
+          <input class="wall-search" id="wall-zone-search" type="search" aria-label="Search by zone" placeholder="Search by zone, e.g. ZA" />
         </div>
         <div class="wall-grid" id="community-wall" aria-live="polite"></div>
       </section>
@@ -188,12 +193,16 @@
         {id:'s5',kind:'wishlist',name:'Someone from Central',zone:'Central',prayer:'I wish for courage to take the next step, even when the way ahead feels uncertain.'}
       ];
       let activeFilter='all';
+      let zoneSearch='';
       let prayers = loadPrayers();
       function loadPrayers(){ try { const saved=localStorage.getItem(KEY); return saved ? JSON.parse(saved) : sample.slice(); } catch { return sample.slice(); } }
       function savePrayers(){ try { localStorage.setItem(KEY,JSON.stringify(prayers)); } catch {} }
       function esc(value){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
       function renderWall(){
         const visible=prayers.slice().sort((a,b)=>{
+          const aMatches=String(a.zone||'').toLocaleLowerCase().includes(zoneSearch);
+          const bMatches=String(b.zone||'').toLocaleLowerCase().includes(zoneSearch);
+          if(aMatches!==bMatches)return aMatches?-1:1;
           const byZone=String(a.zone||'').localeCompare(String(b.zone||''),undefined,{sensitivity:'base'});
           if(byZone)return byZone;
           return String(b.created_at||b.id||'').localeCompare(String(a.created_at||a.id||''),undefined,{numeric:true});
@@ -218,6 +227,10 @@
         document.querySelectorAll('.wall-filter').forEach(filter=>{const active=filter===button;filter.classList.toggle('active',active);filter.setAttribute('aria-pressed',String(active));});
         renderWall();
       }));
+      document.getElementById('wall-zone-search').addEventListener('input',e=>{
+        zoneSearch=e.target.value.trim().toLocaleLowerCase();
+        renderWall();
+      });
       document.getElementById('kind').addEventListener('change',e=>{
         const wish=e.target.value==='wishlist';
         document.getElementById('message-label').textContent=wish?'What is on your wishlist?':'What are you praying for?';
