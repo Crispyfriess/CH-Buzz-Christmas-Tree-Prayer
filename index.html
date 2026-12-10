@@ -86,9 +86,9 @@
       .wall-filter.active { border-color:#8a9d77; background:#344733; color:#fff1d0 }
       .wall-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; align-items:start; max-height:640px; overflow-y:auto; overscroll-behavior:contain; scrollbar-width:thin; scrollbar-color:#73806b #18241d; padding:8px 10px 14px }
       .wall-note { min-height:190px; padding:19px; color:#293328; background:#f1d98d; box-shadow:0 12px 24px #0003; transform:rotate(var(--tilt)); border-radius:2px 3px 14px 3px; overflow-wrap:anywhere }
-      .wall-note:nth-child(4n+2) { background:#f2c3a8 }
-      .wall-note:nth-child(4n+3) { background:#d0dfbb }
-      .wall-note:nth-child(4n) { background:#c5dce0 }
+      .wall-note.color-peach { background:#f2c3a8 }
+      .wall-note.color-sage { background:#d0dfbb }
+      .wall-note.color-blue { background:#c5dce0 }
       .wall-note.is-shuffling { animation:wall-shuffle .42s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(min(var(--card-index),12) * 22ms) }
       @keyframes wall-shuffle { from { opacity:.45; transform:translateY(15px) rotate(calc(var(--tilt) - 2deg)) scale(.96) } to { opacity:1; transform:rotate(var(--tilt)) scale(1) } }
       .wall-note-top { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:15px }
@@ -195,11 +195,14 @@
         {id:'s4',kind:'prayer',name:'A friend',zone:'West',prayer:'For health, rest, and little moments of joy for the people I love.'},
         {id:'s5',kind:'wishlist',name:'Someone from Central',zone:'Central',prayer:'I wish for courage to take the next step, even when the way ahead feels uncertain.'}
       ];
+      const notePalette=['gold','peach','sage','blue'];
+      const noteColors=new Map();
       let activeFilter='all';
       let zoneSearch='';
       let prayers = loadPrayers();
       function loadPrayers(){ try { const saved=localStorage.getItem(KEY); return saved ? JSON.parse(saved) : sample.slice(); } catch { return sample.slice(); } }
       function savePrayers(){ try { localStorage.setItem(KEY,JSON.stringify(prayers)); } catch {} }
+      function colorForNote(note){const key=String(note.id);if(!noteColors.has(key))noteColors.set(key,notePalette[Math.floor(Math.random()*notePalette.length)]);return noteColors.get(key)}
       function esc(value){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
       function renderWall(animate=false){
         const visible=prayers.slice().sort((a,b)=>{
@@ -214,7 +217,7 @@
         document.getElementById('community-wall').innerHTML=visible.map((p,i)=>{
           const kind=p.kind||'prayer';
           const isWish=kind==='wishlist';
-          return `<article class="wall-note${animate?' is-shuffling':''}" style="--tilt:${[-1.2,1.1,-.6,1.5][i%4]}deg;--card-index:${i}"><div class="wall-note-top"><span class="wall-kind">${isWish?'✧ Wishlist':'✦ Prayer'}</span><span class="wall-zone">${esc(String(p.zone).toLocaleUpperCase())}</span></div><p class="wall-note-text">${esc(p.prayer)}</p><div class="wall-byline">— ${esc(p.name)}</div></article>`;
+          return `<article class="wall-note color-${colorForNote(p)}${animate?' is-shuffling':''}" style="--tilt:${[-1.2,1.1,-.6,1.5][i%4]}deg;--card-index:${i}"><div class="wall-note-top"><span class="wall-kind">${isWish?'✧ Wishlist':'✦ Prayer'}</span><span class="wall-zone">${esc(String(p.zone).toLocaleUpperCase())}</span></div><p class="wall-note-text">${esc(p.prayer)}</p><div class="wall-byline">— ${esc(p.name)}</div></article>`;
         }).join('')||`<div class="wall-empty"><strong>${activeFilter==='wishlist'?'No wishes yet':'No notes yet'}</strong>${activeFilter==='all'?'Be the first to share a prayer or Christmas wish.':activeFilter==='wishlist'?'Be the first to add a Christmas wish.':'Be the first to share a prayer.'}</div>`;
       }
       function render(){
