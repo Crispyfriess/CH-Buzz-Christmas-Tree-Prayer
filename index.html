@@ -4,7 +4,7 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#101b16" />
-    <meta name="description" content="Add a prayer to our growing Christmas tree." />
+    <meta name="description" content="Share a prayer or Christmas wish on the Clubhaus Buzz community tree." />
     <title>CLUBHAUS BUZZ - DEC FEST</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -75,6 +75,25 @@
       .board-section-head h2 { margin:5px 0 4px; font-size:22px }
       .board-section-head p { color:var(--muted); font-size:13px; margin:0 }
       .board-kicker { color:var(--gold); font-size:10px; font-weight:700; letter-spacing:.18em; text-transform:uppercase }
+      .wall-section { padding:26px; margin-top:22px }
+      .wall-head { display:flex; justify-content:space-between; align-items:flex-end; gap:16px; margin-bottom:20px }
+      .wall-head h2 { margin:5px 0 4px; font-size:22px }
+      .wall-head p { color:var(--muted); font-size:13px; margin:0 }
+      .wall-filters { display:flex; gap:8px; margin-bottom:20px; flex-wrap:wrap }
+      .wall-filter { border:1px solid #405247; border-radius:99px; padding:8px 14px; background:#17241d; color:#c2ccbf; font-size:12px }
+      .wall-filter.active { border-color:#8a9d77; background:#344733; color:#fff1d0 }
+      .wall-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(235px,1fr)); gap:16px; align-items:start }
+      .wall-note { min-height:190px; padding:19px; color:#293328; background:#f1d98d; box-shadow:0 12px 24px #0003; transform:rotate(var(--tilt)); border-radius:2px 3px 14px 3px; overflow-wrap:anywhere }
+      .wall-note:nth-child(4n+2) { background:#f2c3a8 }
+      .wall-note:nth-child(4n+3) { background:#d0dfbb }
+      .wall-note:nth-child(4n) { background:#c5dce0 }
+      .wall-note-top { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:15px }
+      .wall-kind { display:inline-flex; align-items:center; gap:6px; border:1px solid #42503e55; border-radius:99px; padding:5px 9px; color:#465045; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase }
+      .wall-zone { color:#566152; font-size:11px; font-weight:600 }
+      .wall-note-text { margin:0; font-family:'Playfair Display',serif; font-size:16px; line-height:1.55; white-space:pre-wrap }
+      .wall-byline { margin-top:17px; padding-top:10px; border-top:1px solid #3f4b3a55; color:#566152; font-size:11px; font-weight:600 }
+      .wall-empty { grid-column:1/-1; padding:38px 20px; text-align:center; color:#b7c1b3; border:1px dashed #536451; border-radius:14px; line-height:1.6 }
+      .wall-empty strong { display:block; color:#f0e8d8; font-family:'Playfair Display',serif; font-size:22px; font-weight:500; margin-bottom:5px }
       .board-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:18px; padding:8px 5px 12px }
       .zone-note { position:relative; min-height:155px; border:0; padding:26px 18px 16px; color:#293328; text-align:left; box-shadow:0 12px 22px #0003; transform:rotate(var(--tilt)); transition:transform .2s,box-shadow .2s; cursor:pointer; background:#f1d98d; }
       .zone-note:nth-child(4n+2) { background:#f2c3a8 }
@@ -114,14 +133,14 @@
       .byline { border-top:1px solid #34463a; padding-top:14px; color:#aab5a8; font-size:12px }
       .toast { position:fixed; bottom:20px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 18px; color:#1c251c; background:var(--gold); border-radius:99px; font-size:13px; font-weight:700; transition:.25s; z-index:20; white-space:nowrap }
       .toast.show { opacity:1; transform:translate(-50%,0) }
-      @media(max-width:760px) { .wrap{padding:17px 15px 40px} header{padding-bottom:18px}.season{font-size:11px}.hero{padding:15px 0 22px}.hero p{font-size:14px;max-width:400px}.stats{margin-top:22px}.stats strong{font-size:47px}.layout{grid-template-columns:1fr;gap:15px}.tree-card{min-height:550px}.tree-stage{min-height:500px}.tree-svg{width:min(100%,410px)}.side{padding:23px}.zone-card,.board-section{margin-top:15px;padding:20px}.board-section-head{align-items:flex-start;flex-direction:column}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.zone-note{min-height:140px;padding:23px 13px 14px}.stats-grid{gap:8px}.metric{padding:13px 11px}.metric-value{font-size:27px}.metric-value.text{font-size:16px}.brand{font-size:11px}.board-modal-head{padding:19px}.board-notes{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));padding:16px;gap:13px}.board-toolbar{padding:10px 17px} }
+      @media(max-width:760px) { .wrap{padding:17px 15px 40px} header{padding-bottom:18px}.season{font-size:11px}.hero{padding:15px 0 22px}.hero p{font-size:14px;max-width:400px}.stats{margin-top:22px}.stats strong{font-size:47px}.layout{grid-template-columns:1fr;gap:15px}.tree-card{min-height:550px}.tree-stage{min-height:500px}.tree-svg{width:min(100%,410px)}.side{padding:23px}.zone-card,.board-section,.wall-section{margin-top:15px;padding:20px}.board-section-head{align-items:flex-start;flex-direction:column}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.zone-note{min-height:140px;padding:23px 13px 14px}.stats-grid{gap:8px}.metric{padding:13px 11px}.metric-value{font-size:27px}.metric-value.text{font-size:16px}.brand{font-size:11px}.board-modal-head{padding:19px}.board-notes{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));padding:16px;gap:13px}.board-toolbar{padding:10px 17px}.wall-head{align-items:flex-start;flex-direction:column}.wall-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px}.wall-note{padding:16px} }
       @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important} }
     </style>
   </head>
   <body>
     <div class="wrap">
       <header><div class="brand"><span class="brand-mark">✦</span> DEC FEST</div><div class="season">CLUBHAUS BUZZ 2026</div></header>
-      <section class="hero"><div class="eyebrow">A season of hope, together</div><h1>The Prayer Tree</h1><p>Every prayer is a light on our tree. Add yours, and watch our community grow together this Christmas.</p><div class="stats"><strong id="prayer-count">0</strong><span>prayers gathered</span></div></section>
+      <section class="hero"><div class="eyebrow">A season of hope, together</div><h1>The Prayer &amp; Wish Tree</h1><p>Every prayer and wish is a light on our tree. Share yours, and watch our community grow together this Christmas.</p><div class="stats"><strong id="prayer-count">0</strong><span>prayers &amp; wishes shared</span></div></section>
       <main class="layout">
         <section class="card tree-card" aria-label="Community prayer tree">
           <div class="card-heading"><div><h2>Growing together</h2><p>Our tree grows with every prayer</p></div><div class="live-pill">✦ &nbsp;OUR COMMUNITY</div></div>
@@ -155,35 +174,42 @@
           </div>
         </section>
         <section class="card side">
-          <div><h2>Add your prayer</h2><p class="sub">Place a light on the tree for someone, something, or a hope you carry this season.</p></div>
+          <div><h2>Add a prayer or wish</h2><p class="sub">Share a prayer for someone or add a Christmas wish to our community wall.</p></div>
           <form id="prayer-form">
             <div><label for="name">Your name</label><input id="name" name="name" maxlength="48" autocomplete="name" placeholder="How should we know you?" required /></div>
             <div><label for="zone">Your zone</label><select id="zone" name="zone" required><option value="" disabled selected>Choose your zone</option><option>North East</option><option>North West</option><option>Central</option><option>East</option><option>West</option><option>Other</option></select></div>
-            <div><label for="prayer">What are you praying for?</label><textarea id="prayer" name="prayer" maxlength="500" placeholder="Share a prayer or hope…" required></textarea><div class="hint">Your prayer and name can be read by anyone who opens your zone board.</div></div>
-            <button class="submit" type="submit">Add my light <span aria-hidden="true">✦</span></button>
-            <p class="notice">Please share only what you’re comfortable making public. This demo saves prayers on this device.</p>
+            <div><label for="kind">What would you like to share?</label><select id="kind" name="kind" required><option value="prayer">A prayer</option><option value="wishlist">A Christmas wish</option></select></div>
+            <div><label id="message-label" for="prayer">What are you praying for?</label><textarea id="prayer" name="prayer" maxlength="500" placeholder="Share a prayer or hope…" required></textarea><div class="hint">Your name, zone, and message will appear on the community wall.</div></div>
+            <button class="submit" type="submit">Add to the tree <span aria-hidden="true">✦</span></button>
+            <p class="notice">Please share only what you’re comfortable making public.</p>
           </form>
         </section>
       </main>
-      <section class="card board-section" aria-labelledby="boards-heading"><div class="board-section-head"><div><div class="board-kicker">Community prayer wall</div><h2 id="boards-heading">Choose your zone</h2><p>Open a sticky note to browse the prayers from that zone.</p></div><span class="live-pill">✦ &nbsp;ZONE BOARDS</span></div><div class="board-grid" id="zone-boards"></div></section>
-      <section class="card zone-card" aria-labelledby="stats-heading"><div class="zone-top"><div><h2 id="stats-heading">Community stats</h2><span>Updated as prayers are added</span></div><span>✦ &nbsp;GROWING TOGETHER</span></div><div class="stats-grid"><div class="metric"><span class="metric-label">Prayers shared</span><strong class="metric-value" id="stat-prayers">0</strong></div><div class="metric"><span class="metric-label">Zones represented</span><strong class="metric-value" id="stat-zones">0</strong></div><div class="metric"><span class="metric-label">Most active zone</span><strong class="metric-value text" id="stat-top-zone">—</strong></div></div><h3 class="zone-list-title">Prayer count by zone</h3><div class="zones" id="zones"></div></section>
+      <section class="card wall-section" aria-labelledby="wall-heading">
+        <div class="wall-head"><div><div class="board-kicker">Shared hopes</div><h2 id="wall-heading">The prayer &amp; wish wall</h2><p>Every note is part of our growing community tree.</p></div><span class="live-pill">✦ &nbsp;<span id="wall-total">0 NOTES</span></span></div>
+        <div class="wall-filters" role="group" aria-label="Filter community notes">
+          <button type="button" class="wall-filter active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="wall-filter" data-filter="prayer" aria-pressed="false">Prayers</button>
+          <button type="button" class="wall-filter" data-filter="wishlist" aria-pressed="false">Wishes</button>
+        </div>
+        <div class="wall-grid" id="community-wall" aria-live="polite"></div>
+      </section>
       <footer>“The light shines in the darkness.” · John 1:5</footer>
     </div>
-    <div class="modal-backdrop" id="board-modal" role="dialog" aria-modal="true" aria-labelledby="board-title"><section class="modal board-modal"><div class="board-modal-head"><div><div class="modal-kicker">Zone prayer board</div><h2 id="board-title"></h2><p id="board-summary"></p></div><button class="close" id="close-board" aria-label="Close prayer board">×</button></div><div class="board-toolbar"><span>Prayer notes · newest first</span><button class="board-add" id="add-to-zone">＋ Add a prayer</button></div><div class="board-notes" id="board-notes"></div></section></div>
     <div class="toast" id="toast" role="status">Your light is on the tree</div>
     <script>
       const KEY = 'prayer-tree-2026-v1';
       const LOCAL_PREVIEW = ['127.0.0.1','localhost'].includes(location.hostname) && location.port === '5500';
       const sample = [
-        {id:'s1',name:'A friend',zone:'Central',prayer:'For peace and renewed hope for everyone in our community this Christmas.'},
-        {id:'s2',name:'Someone from East',zone:'East',prayer:'For strength and comfort for families going through a difficult season.'},
-        {id:'s3',name:'A neighbour',zone:'North East',prayer:'For kindness to find its way into every home and every conversation.'},
-        {id:'s4',name:'A friend',zone:'West',prayer:'For health, rest, and little moments of joy for the people I love.'},
-        {id:'s5',name:'Someone from Central',zone:'Central',prayer:'For courage to take the next step, even when the way ahead feels uncertain.'}
+        {id:'s1',kind:'prayer',name:'A friend',zone:'Central',prayer:'For peace and renewed hope for everyone in our community this Christmas.'},
+        {id:'s2',kind:'prayer',name:'Someone from East',zone:'East',prayer:'For strength and comfort for families going through a difficult season.'},
+        {id:'s3',kind:'wishlist',name:'A neighbour',zone:'North East',prayer:'I wish for kindness to find its way into every home and every conversation.'},
+        {id:'s4',kind:'prayer',name:'A friend',zone:'West',prayer:'For health, rest, and little moments of joy for the people I love.'},
+        {id:'s5',kind:'wishlist',name:'Someone from Central',zone:'Central',prayer:'I wish for courage to take the next step, even when the way ahead feels uncertain.'}
       ];
-      const zoneOrder=['North East','North West','Central','East','West','Other'];
       const baubleColors=['url(#red)','url(#red)','url(#bauble)','url(#red)','url(#red)','url(#bauble)'];
       const treeBaubles=[[250,108],[220,174],[280,174],[190,205],[250,194],[310,205],[165,260],[210,273],[255,262],[300,273],[340,260],[150,335],[195,329],[240,340],[285,329],[350,335]];
+      let activeFilter='all';
       let prayers = loadPrayers();
       function loadPrayers(){ try { const saved=localStorage.getItem(KEY); return saved ? JSON.parse(saved) : sample.slice(); } catch { return sample.slice(); } }
       function savePrayers(){ try { localStorage.setItem(KEY,JSON.stringify(prayers)); } catch {} }
@@ -199,45 +225,40 @@
           ornament.append(hanger,ball,shine);layer.append(ornament);
         });
       }
+      function renderWall(){
+        const visible=prayers.slice().reverse().filter(p=>activeFilter==='all'||(p.kind||'prayer')===activeFilter);
+        document.getElementById('wall-total').textContent=`${prayers.length} ${prayers.length===1?'NOTE':'NOTES'}`;
+        document.getElementById('community-wall').innerHTML=visible.map((p,i)=>{
+          const kind=p.kind||'prayer';
+          const isWish=kind==='wishlist';
+          return `<article class="wall-note" style="--tilt:${[-1.2,1.1,-.6,1.5][i%4]}deg"><div class="wall-note-top"><span class="wall-kind">${isWish?'✧ Wishlist':'✦ Prayer'}</span><span class="wall-zone">${esc(p.zone)}</span></div><p class="wall-note-text">${esc(p.prayer)}</p><div class="wall-byline">— ${esc(p.name)}</div></article>`;
+        }).join('')||`<div class="wall-empty"><strong>${activeFilter==='wishlist'?'No wishes yet':'No notes yet'}</strong>${activeFilter==='all'?'Be the first to share a prayer or Christmas wish.':activeFilter==='wishlist'?'Be the first to add a Christmas wish.':'Be the first to share a prayer.'}</div>`;
+      }
       function render(){
         document.getElementById('prayer-count').textContent=prayers.length.toLocaleString();
         const scale=Math.min(1.16,Math.max(.74,.74+prayers.length*.008));
         document.getElementById('tree-shape').style.transform=`scale(${scale})`;
         document.querySelector('.tree-stage').style.minHeight=`${460+(scale-.74)*300}px`;
-        document.getElementById('tree-stage-label').textContent=prayers.length<8?'A little tree, full of hope':prayers.length<18?'Our tree is glowing brighter':'Look how our prayers have grown';
-        const counts={}; prayers.forEach(p=>counts[p.zone]=(counts[p.zone]||0)+1);
-        const activeZones=zoneOrder.filter(z=>counts[z]);
-        const topZone=activeZones.reduce((top,z)=>!top||counts[z]>counts[top]?z:top,'');
-        document.getElementById('stat-prayers').textContent=prayers.length.toLocaleString();
-        document.getElementById('stat-zones').textContent=activeZones.length;
-        document.getElementById('stat-top-zone').textContent=topZone||'—';
-        const maxCount=Math.max(0,...activeZones.map(z=>counts[z]));
-        document.getElementById('zones').innerHTML=activeZones.map(z=>`<div class="zone-row"><div class="zone-row-head"><span>${esc(z)}</span><b>${counts[z]} ${counts[z]===1?'prayer':'prayers'}</b></div><div class="zone-track" role="img" aria-label="${esc(z)}: ${counts[z]} prayers"><div class="zone-fill" style="width:${Math.round(counts[z]/maxCount*100)}%"></div></div></div>`).join('')||'<div class="empty-zones">Your prayer can be the first one on the tree.</div>';
-        document.getElementById('zone-boards').innerHTML=zoneOrder.map((z,i)=>`<button type="button" class="zone-note" style="--tilt:${[-2,1.5,-1,2,-1.5,1][i]}deg" data-zone="${esc(z)}" aria-label="Open ${esc(z)} zone prayer board, ${counts[z]||0} prayers"><span class="note-tape"></span><span class="note-star">✦</span><h3>${esc(z)}</h3><p>${counts[z]?`${counts[z]} ${counts[z]===1?'prayer':'prayers'} pinned here`:'Be the first to pin a prayer here'}</p><span class="note-count">OPEN BOARD &nbsp; ↗</span></button>`).join('');
-        document.querySelectorAll('.zone-note').forEach(note=>note.addEventListener('click',()=>openZoneBoard(note.dataset.zone)));
-        if(currentBoard&&document.getElementById('board-modal').classList.contains('open'))renderZoneBoard(currentBoard);
+        document.getElementById('tree-stage-label').textContent=prayers.length<8?'A little tree, full of hope':prayers.length<18?'Our tree is glowing brighter':'Look how our community has grown';
+        renderWall();
       }
-      let currentBoard='';
-      function renderZoneBoard(zone){
-        const entries=prayers.filter(p=>p.zone===zone).slice().reverse();
-        document.getElementById('board-title').textContent=`${zone} zone`;
-        document.getElementById('board-summary').textContent=`${entries.length} ${entries.length===1?'prayer':'prayers'} shared by this zone`;
-        document.getElementById('board-notes').innerHTML=entries.map((p,i)=>`<article class="prayer-note" style="--tilt:${[-1.2,1.1,-.6,1.5][i%4]}deg"><p>${esc(p.prayer)}</p><footer>— ${esc(p.name)}</footer></article>`).join('')||'<div class="board-empty"><strong>No notes here yet</strong>Be the first to add a prayer to this zone.</div>';
-        document.getElementById('add-to-zone').setAttribute('aria-label',`Add a prayer to ${zone}`);
-      }
-      function openZoneBoard(zone){currentBoard=zone;renderZoneBoard(zone);document.getElementById('board-modal').classList.add('open');document.getElementById('close-board').focus();document.body.style.overflow='hidden'}
-      function closeBoard(){document.getElementById('board-modal').classList.remove('open');document.body.style.overflow='';currentBoard=''}
-      document.getElementById('close-board').addEventListener('click',closeBoard);
-      document.getElementById('board-modal').addEventListener('click',e=>{if(e.target.id==='board-modal')closeBoard()});
-      document.getElementById('add-to-zone').addEventListener('click',()=>{document.getElementById('zone').value=currentBoard;closeBoard();document.getElementById('prayer-form').scrollIntoView({behavior:'smooth',block:'center'});document.getElementById('prayer').focus({preventScroll:true})});
-      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeBoard()});
+      document.querySelectorAll('.wall-filter').forEach(button=>button.addEventListener('click',()=>{
+        activeFilter=button.dataset.filter;
+        document.querySelectorAll('.wall-filter').forEach(filter=>{const active=filter===button;filter.classList.toggle('active',active);filter.setAttribute('aria-pressed',String(active));});
+        renderWall();
+      }));
+      document.getElementById('kind').addEventListener('change',e=>{
+        const wish=e.target.value==='wishlist';
+        document.getElementById('message-label').textContent=wish?'What is on your wishlist?':'What are you praying for?';
+        document.getElementById('prayer').placeholder=wish?'Share a Christmas wish…':'Share a prayer or hope…';
+      });
       let toastTimer;function showToast(message='Your light is on the tree'){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
       const form=document.getElementById('prayer-form');
       form.addEventListener('submit',async e=>{
         e.preventDefault();
         const submittedForm=e.currentTarget;
         const data=new FormData(submittedForm);
-        const entry={id:`p${Date.now()}`,name:String(data.get('name')).trim(),zone:String(data.get('zone')),prayer:String(data.get('prayer')).trim()};
+        const entry={id:`p${Date.now()}`,kind:String(data.get('kind')||'prayer'),name:String(data.get('name')).trim(),zone:String(data.get('zone')),prayer:String(data.get('prayer')).trim()};
         if(!entry.name||!entry.prayer)return;
         const submit=form.querySelector('.submit');
         submit.disabled=true;
@@ -262,7 +283,7 @@
         }
         render();
         submittedForm.reset();
-        showToast(savedLocally?'Saved on this device · connect shared storage for everyone':'Your light is on the tree');
+        showToast(savedLocally?'Saved on this device · connect shared storage for everyone':'Your note is on the tree');
         document.querySelector('.tree-card').scrollIntoView({behavior:'smooth',block:'center'});
       });
       async function loadShared(){if(LOCAL_PREVIEW)return;try{const response=await fetch('/api/prayers');if(!response.ok)return;const data=await response.json();if(Array.isArray(data)){prayers=data.map(p=>({...p,id:String(p.id)}));render();}}catch{}}

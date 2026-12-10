@@ -1,20 +1,20 @@
 # CLUBHAUS BUZZ - DEC FEST
 
-A small, responsive Christmas prayer tree built with plain HTML, CSS, and JavaScript. The tree grows as prayers are added, while regular baubles decorate its branches. Each zone has a clickable sticky-note board where visitors can browse prayers in a Padlet-style grid. It can be deployed to Vercel as a static site, with an optional Vercel function and Supabase database for shared prayers.
+A small, responsive Christmas prayer and wishlist tree built with plain HTML, CSS, and JavaScript. The tree grows as notes are added, while regular baubles decorate its branches. Visitors can share a prayer or a Christmas wish, then browse all notes together in a card wall with zone labels. It can be deployed to Vercel as a static site, with a Vercel function and Supabase database for shared notes.
 
 ## Prayer storage
 
-Refreshing the page does not randomize or clear prayers. In local preview, prayers are saved in that browser's local storage and remain after refresh, but they are not shared with other browsers or visitors. The Supabase database is not connected until you create a project, run the SQL, and set the Vercel environment variables below. After that, prayers are stored centrally and shared across visitors.
+Refreshing the page does not randomize or clear notes. In local preview, notes are saved in that browser's local storage and remain after refresh, but they are not shared with other browsers or visitors. The Supabase database is not connected until you create a project, run the SQL, and set the Vercel environment variables below. After that, prayers and wishes are stored centrally and shared across visitors.
 
 ## Run locally
 
-Open `index.html` in a browser. Without the database setup, prayers are saved to that browser's local storage. A few sample prayers appear in a fresh preview.
+Open `index.html` in a browser. Without the database setup, notes are saved to that browser's local storage. A few sample prayers and wishes appear in a fresh preview.
 
 ## Enable shared prayers on Vercel
 
 1. Create a Supabase project and open its SQL Editor.
-2. Run the contents of `supabase.sql` to create the table and public read/submit policies.
-3. In Vercel, add `SUPABASE_URL` and `SUPABASE_ANON_KEY` as project environment variables. Use the project URL and the public anon key from Supabase settings. Do not use a service role key.
+2. Run the contents of `supabase.sql` to create the table and public read/submit policies. If you already ran an earlier version, run the updated SQL again to add the `kind` field for wishes; existing rows remain marked as prayers.
+3. In Vercel, add `SUPABASE_URL` and `SUPABASE_PUBLISHABLE_KEY` as project environment variables. Use the Project URL and publishable key from Supabase Settings → API Keys. The app also accepts the older anon key through `SUPABASE_ANON_KEY`. Never use a secret or service role key.
 4. Deploy the project to Vercel. Its `/api/prayers` function will then read and save entries in Supabase, so the tree is shared by visitors.
 
 Without those environment variables, the page stays in local demo mode. The Vercel API function responds with a configuration error until the shared database is set up.

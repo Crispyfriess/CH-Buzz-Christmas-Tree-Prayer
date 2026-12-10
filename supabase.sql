@@ -1,10 +1,16 @@
 create table if not exists public.prayers (
   id bigint generated always as identity primary key,
+  kind text not null default 'prayer',
   name text not null check (char_length(name) between 1 and 48),
   zone text not null check (zone in ('North East', 'North West', 'Central', 'East', 'West', 'Other')),
   prayer text not null check (char_length(prayer) between 1 and 500),
   created_at timestamptz not null default now()
 );
+
+-- Keep existing prayer rows as prayers and allow new wishlist notes.
+alter table public.prayers add column if not exists kind text not null default 'prayer';
+alter table public.prayers drop constraint if exists prayers_kind_check;
+alter table public.prayers add constraint prayers_kind_check check (kind in ('prayer', 'wishlist'));
 
 alter table public.prayers enable row level security;
 
