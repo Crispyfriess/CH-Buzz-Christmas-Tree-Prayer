@@ -89,6 +89,8 @@
       .wall-note:nth-child(4n+2) { background:#f2c3a8 }
       .wall-note:nth-child(4n+3) { background:#d0dfbb }
       .wall-note:nth-child(4n) { background:#c5dce0 }
+      .wall-note.is-shuffling { animation:wall-shuffle .42s cubic-bezier(.2,.8,.2,1) both; animation-delay:calc(min(var(--card-index),12) * 22ms) }
+      @keyframes wall-shuffle { from { opacity:.45; transform:translateY(15px) rotate(calc(var(--tilt) - 2deg)) scale(.96) } to { opacity:1; transform:rotate(var(--tilt)) scale(1) } }
       .wall-note-top { display:flex; justify-content:space-between; gap:10px; align-items:center; margin-bottom:15px }
       .wall-kind { display:inline-flex; align-items:center; gap:6px; border:1px solid #42503e55; border-radius:99px; padding:5px 9px; color:#465045; font-size:10px; font-weight:700; letter-spacing:.06em; text-transform:uppercase }
       .wall-zone { color:#566152; font-size:11px; font-weight:600 }
@@ -96,6 +98,7 @@
       .wall-byline { margin-top:17px; padding-top:10px; border-top:1px solid #3f4b3a55; color:#566152; font-size:11px; font-weight:600 }
       .wall-empty { grid-column:1/-1; padding:38px 20px; text-align:center; color:#b7c1b3; border:1px dashed #536451; border-radius:14px; line-height:1.6 }
       .wall-empty strong { display:block; color:#f0e8d8; font-family:'Playfair Display',serif; font-size:22px; font-weight:500; margin-bottom:5px }
+      @media(prefers-reduced-motion:reduce) { .wall-note.is-shuffling { animation:none } }
       .board-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(155px,1fr)); gap:18px; padding:8px 5px 12px }
       .zone-note { position:relative; min-height:155px; border:0; padding:26px 18px 16px; color:#293328; text-align:left; box-shadow:0 12px 22px #0003; transform:rotate(var(--tilt)); transition:transform .2s,box-shadow .2s; cursor:pointer; background:#f1d98d; }
       .zone-note:nth-child(4n+2) { background:#f2c3a8 }
@@ -198,7 +201,7 @@
       function loadPrayers(){ try { const saved=localStorage.getItem(KEY); return saved ? JSON.parse(saved) : sample.slice(); } catch { return sample.slice(); } }
       function savePrayers(){ try { localStorage.setItem(KEY,JSON.stringify(prayers)); } catch {} }
       function esc(value){ return String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])); }
-      function renderWall(){
+      function renderWall(animate=false){
         const visible=prayers.slice().sort((a,b)=>{
           const aMatches=String(a.zone||'').toLocaleLowerCase().includes(zoneSearch);
           const bMatches=String(b.zone||'').toLocaleLowerCase().includes(zoneSearch);
@@ -211,7 +214,7 @@
         document.getElementById('community-wall').innerHTML=visible.map((p,i)=>{
           const kind=p.kind||'prayer';
           const isWish=kind==='wishlist';
-          return `<article class="wall-note" style="--tilt:${[-1.2,1.1,-.6,1.5][i%4]}deg"><div class="wall-note-top"><span class="wall-kind">${isWish?'✧ Wishlist':'✦ Prayer'}</span><span class="wall-zone">${esc(p.zone)}</span></div><p class="wall-note-text">${esc(p.prayer)}</p><div class="wall-byline">— ${esc(p.name)}</div></article>`;
+          return `<article class="wall-note${animate?' is-shuffling':''}" style="--tilt:${[-1.2,1.1,-.6,1.5][i%4]}deg;--card-index:${i}"><div class="wall-note-top"><span class="wall-kind">${isWish?'✧ Wishlist':'✦ Prayer'}</span><span class="wall-zone">${esc(String(p.zone).toLocaleUpperCase())}</span></div><p class="wall-note-text">${esc(p.prayer)}</p><div class="wall-byline">— ${esc(p.name)}</div></article>`;
         }).join('')||`<div class="wall-empty"><strong>${activeFilter==='wishlist'?'No wishes yet':'No notes yet'}</strong>${activeFilter==='all'?'Be the first to share a prayer or Christmas wish.':activeFilter==='wishlist'?'Be the first to add a Christmas wish.':'Be the first to share a prayer.'}</div>`;
       }
       function render(){
@@ -225,11 +228,11 @@
       document.querySelectorAll('.wall-filter').forEach(button=>button.addEventListener('click',()=>{
         activeFilter=button.dataset.filter;
         document.querySelectorAll('.wall-filter').forEach(filter=>{const active=filter===button;filter.classList.toggle('active',active);filter.setAttribute('aria-pressed',String(active));});
-        renderWall();
+        renderWall(true);
       }));
       document.getElementById('wall-zone-search').addEventListener('input',e=>{
         zoneSearch=e.target.value.trim().toLocaleLowerCase();
-        renderWall();
+        renderWall(true);
       });
       document.getElementById('kind').addEventListener('change',e=>{
         const wish=e.target.value==='wishlist';
