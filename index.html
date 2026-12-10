@@ -226,7 +226,11 @@
         });
       }
       function renderWall(){
-        const visible=prayers.slice().reverse().filter(p=>activeFilter==='all'||(p.kind||'prayer')===activeFilter);
+        const visible=prayers.slice().sort((a,b)=>{
+          const byZone=String(a.zone||'').localeCompare(String(b.zone||''),undefined,{sensitivity:'base'});
+          if(byZone)return byZone;
+          return String(b.created_at||b.id||'').localeCompare(String(a.created_at||a.id||''),undefined,{numeric:true});
+        }).filter(p=>activeFilter==='all'||(p.kind||'prayer')===activeFilter);
         document.getElementById('wall-total').textContent=`${prayers.length} ${prayers.length===1?'NOTE':'NOTES'}`;
         document.getElementById('community-wall').innerHTML=visible.map((p,i)=>{
           const kind=p.kind||'prayer';
