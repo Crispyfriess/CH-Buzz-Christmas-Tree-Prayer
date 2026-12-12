@@ -37,7 +37,18 @@
       .tree-stage { flex:1; min-height:500px; position:relative; display:grid; place-items:end center; overflow:hidden; isolation:isolate }
       .tree-stage::before { content:""; position:absolute; z-index:-1; width:78%; height:74%; bottom:9%; border-radius:50%; background:radial-gradient(ellipse,#d98a3a20 0,rgba(207,137,68,.08) 38%,transparent 72%); filter:blur(10px) }
       .stars { position:absolute; inset:0; opacity:.9; background-image:radial-gradient(2px 2px at 14% 23%,#f3d68c 98%,transparent),radial-gradient(1px 1px at 77% 16%,#f3e6be 98%,transparent),radial-gradient(2px 2px at 88% 48%,#f3bd75 98%,transparent),radial-gradient(1px 1px at 28% 69%,#f3e6be 98%,transparent),radial-gradient(1.5px 1.5px at 68% 77%,#f3d68c 98%,transparent),radial-gradient(1px 1px at 48% 31%,#f3e6be 98%,transparent),radial-gradient(2px 2px at 9% 54%,#f3bd75 98%,transparent); }
-      .tree-svg { width:min(94%,470px); height:auto; max-height:600px; margin-bottom:26px; overflow:visible; position:relative; z-index:1; filter:drop-shadow(0 18px 22px #070e0a66) }
+      .tree-svg { width:min(94%,470px); height:auto; max-height:600px; margin-bottom:26px; overflow:visible; position:relative; z-index:1; filter:drop-shadow(0 18px 22px #070e0a66); animation:tree-glow 5s ease-in-out infinite }
+      .tree-shape { transform-origin:514px 1530px; transition:transform 1s cubic-bezier(.2,.8,.2,1) }
+      .tree-color-fill { transition:filter .9s ease }
+      .tree-svg.tree-complete .tree-color-fill { filter:saturate(1.3) brightness(1.14) drop-shadow(0 0 9px #f4d77699) }
+      .tree-edge-glimmer { opacity:.44; mix-blend-mode:screen; animation:edge-glimmer 4.2s ease-in-out infinite }
+      .tree-svg.tree-complete .tree-edge-glimmer { opacity:.72 }
+      .tree-sparkles { pointer-events:none; fill:#fff1bd; filter:drop-shadow(0 0 5px #ffdf85aa) }
+      .tree-sparkle { transform-box:fill-box; transform-origin:center; opacity:0; animation:twinkle 3.8s ease-in-out infinite; animation-delay:var(--delay,0s) }
+      .tree-svg.tree-complete .tree-sparkle { animation-duration:2.2s }
+      @keyframes tree-glow { 0%,100% { filter:drop-shadow(0 18px 22px #070e0a66) drop-shadow(0 0 7px #c9edb91a) } 50% { filter:drop-shadow(0 18px 22px #070e0a66) drop-shadow(0 0 17px #c9edb944) } }
+      @keyframes edge-glimmer { 0%,100% { opacity:.3; filter:brightness(1) } 50% { opacity:.72; filter:brightness(1.45) } }
+      @keyframes twinkle { 0%,100% { opacity:0; transform:scale(.45) rotate(0deg) } 36%,58% { opacity:.95; transform:scale(1) rotate(45deg) } }
       .tree-shape { transform-origin:514px 1530px; transition:transform 1s cubic-bezier(.2,.8,.2,1) }
       .tree-color-fill { transition:filter .9s ease }
       .tree-svg.tree-complete .tree-color-fill { filter:saturate(1.3) brightness(1.14) drop-shadow(0 0 9px #f4d77699) }
@@ -161,6 +172,14 @@
                 <filter id="tree-silhouette" color-interpolation-filters="sRGB">
                   <feColorMatrix type="matrix" values="0 0 0 0 0.12 0 0 0 0 0.25 0 0 0 0 0.16 0 0 0 1 0" />
                 </filter>
+                <filter id="tree-edge-glow" x="-3%" y="-3%" width="106%" height="106%" color-interpolation-filters="sRGB">
+                  <feMorphology in="SourceAlpha" operator="dilate" radius="4" result="expanded-edge" />
+                  <feComposite in="expanded-edge" in2="SourceAlpha" operator="out" result="edge" />
+                  <feGaussianBlur in="edge" stdDeviation="2" result="soft-edge" />
+                  <feFlood flood-color="#d9f4ca" flood-opacity=".9" result="edge-color" />
+                  <feComposite in="edge-color" in2="edge" operator="in" result="solid-edge" />
+                  <feMerge><feMergeNode in="soft-edge" /><feMergeNode in="solid-edge" /></feMerge>
+                </filter>
                 <clipPath id="tree-color-clip" clipPathUnits="userSpaceOnUse">
                   <rect id="tree-color-reveal" x="0" y="1530" width="1028" height="0" />
                 </clipPath>
@@ -168,6 +187,19 @@
               <g class="tree-shape" id="tree-shape">
                 <image href="/assets/prayer-tree.png" x="0" y="0" width="1028" height="1530" preserveAspectRatio="none" filter="url(#tree-silhouette)" />
                 <image class="tree-color-fill" href="/assets/prayer-tree.png" x="0" y="0" width="1028" height="1530" preserveAspectRatio="none" clip-path="url(#tree-color-clip)" />
+                <image class="tree-edge-glimmer" href="/assets/prayer-tree.png" x="0" y="0" width="1028" height="1530" preserveAspectRatio="none" filter="url(#tree-edge-glow)" />
+              </g>
+              <g class="tree-sparkles" aria-hidden="true">
+                <g transform="translate(385 272)"><path class="tree-sparkle" style="--delay:-.7s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(660 350) scale(0.72)"><path class="tree-sparkle" style="--delay:-2.4s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(294 488) scale(0.82)"><path class="tree-sparkle" style="--delay:-1.5s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(754 590)"><path class="tree-sparkle" style="--delay:-3.1s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(194 704) scale(0.78)"><path class="tree-sparkle" style="--delay:-.2s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(841 815) scale(0.9)"><path class="tree-sparkle" style="--delay:-2.8s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(123 956)"><path class="tree-sparkle" style="--delay:-1.1s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(916 1077) scale(0.75)"><path class="tree-sparkle" style="--delay:-3.4s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(175 1216) scale(0.85)"><path class="tree-sparkle" style="--delay:-1.9s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
+                <g transform="translate(856 1322)"><path class="tree-sparkle" style="--delay:-.9s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
               </g>
             </svg>
             <div class="tree-foot" id="tree-stage-label">A little tree, full of hope</div>
