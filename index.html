@@ -160,7 +160,7 @@
   <body>
     <div class="wrap">
       <header><div class="brand"><span class="brand-mark">✦</span> DEC FEST</div><div class="season">CLUBHAUS BUZZ 2026</div></header>
-      <section class="hero"><div class="eyebrow">A season of hope, together</div><h1>The Prayer &amp; Wish Tree</h1><p>What are you having faith for this season? Write it down and watch UR's Christmas tree light up!</p><div class="stats"><strong id="prayer-count">0</strong><span>prayers &amp; wishes shared</span></div></section>
+      <section class="hero"><div class="eyebrow">A season of hope, together</div><h1>What are you having faith for?</h1><p>What are you having faith for this season? Write it down and watch UR's Christmas tree light up!</p><div class="stats"><strong id="prayer-count">0</strong><span>prayers &amp; wishes shared</span></div></section>
       <main class="layout">
         <section class="card tree-card" aria-label="Community prayer tree">
           <div class="card-heading"><div><h2>Growing together</h2><p>Color fills from the bottom</p></div><div class="live-pill">✦ &nbsp;OUR COMMUNITY</div></div>
@@ -208,8 +208,8 @@
           <form id="prayer-form">
             <div><label for="name">Your name</label><input id="name" name="name" maxlength="48" autocomplete="name" placeholder="How should we know you?" required /></div>
             <div><label for="zone">Your zone</label><input id="zone" name="zone" maxlength="48" autocomplete="address-level2" placeholder="e.g. ZA, SD, ZP" required /></div>
-            <div><label for="kind">What would you like to share?</label><select id="kind" name="kind" required><option value="prayer">A prayer</option><option value="wishlist">A Christmas wish</option></select></div>
-            <div><label id="message-label" for="prayer">What are you praying for?</label><textarea id="prayer" name="prayer" maxlength="500" placeholder="Share a prayer or hope…" required></textarea><div class="hint">Your name, zone, and message will appear on the community wall.</div></div>
+            <input type="hidden" name="kind" value="prayer" />
+            <div><label id="message-label" for="prayer">What are you having faith for?</label><textarea id="prayer" name="prayer" maxlength="500" placeholder="Share a prayer or hope…" required></textarea><div class="hint">Your name, zone, and message will appear on the community wall.</div></div>
             <button class="submit" type="submit">Add to the tree <span aria-hidden="true">✦</span></button>
             <p class="notice">Please share only what you’re comfortable making public.</p>
           </form>
@@ -306,11 +306,6 @@
       document.getElementById('wall-zone-search').addEventListener('input',e=>{
         zoneSearch=e.target.value.trim().toLocaleLowerCase();
         renderWall(true);
-      });
-      document.getElementById('kind').addEventListener('change',e=>{
-        const wish=e.target.value==='wishlist';
-        document.getElementById('message-label').textContent=wish?'What is on your wishlist?':'What are you praying for?';
-        document.getElementById('prayer').placeholder=wish?'Share a Christmas wish…':'Share a prayer or hope…';
       });
       let toastTimer;function showToast(message='Your light is on the tree'){const t=document.getElementById('toast');t.textContent=message;t.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>t.classList.remove('show'),3000)}
       const form=document.getElementById('prayer-form');
