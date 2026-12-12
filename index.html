@@ -34,11 +34,11 @@
       .card-heading h2 { margin:0; font-size:17px; font-weight:600 }
       .card-heading p { margin:5px 0 0; color:var(--muted); font-size:12px }
       .live-pill { color:#c9dfc1; border:1px solid #547451; background:#283d2d; border-radius:99px; padding:7px 10px; font-size:11px; white-space:nowrap }
-      .tree-stage { flex:1; min-height:500px; position:relative; display:grid; place-items:end center; overflow:hidden; isolation:isolate }
+      .tree-stage { flex:1; min-height:600px; position:relative; display:grid; place-items:end center; overflow:hidden; isolation:isolate }
       .tree-stage::before { content:""; position:absolute; z-index:-1; width:78%; height:74%; bottom:9%; border-radius:50%; background:radial-gradient(ellipse,#d98a3a20 0,rgba(207,137,68,.08) 38%,transparent 72%); filter:blur(10px) }
       .stars { position:absolute; inset:0; opacity:.9; pointer-events:none }
       .stars i { position:absolute; left:var(--x); top:var(--y); width:var(--size); height:var(--size); transform:translate(-50%,-50%); background:var(--color); clip-path:polygon(50% 0%,61% 39%,100% 50%,61% 61%,50% 100%,39% 61%,0% 50%,39% 39%); filter:drop-shadow(0 0 2px var(--color)) }
-      .tree-svg { width:min(94%,470px); height:auto; max-height:600px; margin-bottom:26px; overflow:visible; position:relative; z-index:1; filter:drop-shadow(0 18px 22px #070e0a66) drop-shadow(0 0 13px #c9edb933) }
+      .tree-svg { width:min(100%,560px); height:auto; max-height:720px; margin-bottom:26px; overflow:visible; position:relative; z-index:1; filter:drop-shadow(0 18px 22px #070e0a66) drop-shadow(0 0 13px #c9edb933) }
       .tree-shape { transform-origin:514px 1530px; transition:transform 1s cubic-bezier(.2,.8,.2,1) }
       .tree-note-count { font-family:'DM Sans',sans-serif; font-size:52px; font-weight:700; fill:#284a36; stroke:#f2d782; stroke-width:1.8px; paint-order:stroke fill; stroke-linejoin:round; text-anchor:middle; opacity:.9; filter:blur(.35px); pointer-events:none }
       .tree-color-fill { transition:filter .9s ease }
@@ -157,7 +157,7 @@
       .byline { border-top:1px solid #34463a; padding-top:14px; color:#aab5a8; font-size:12px }
       .toast { position:fixed; bottom:20px; left:50%; transform:translate(-50%,20px); opacity:0; pointer-events:none; padding:12px 18px; color:#1c251c; background:var(--gold); border-radius:99px; font-size:13px; font-weight:700; transition:.25s; z-index:20; white-space:nowrap }
       .toast.show { opacity:1; transform:translate(-50%,0) }
-      @media(max-width:760px) { .wrap{padding:17px 15px 40px} header{padding-bottom:18px}.season{font-size:11px}.hero{padding:15px 0 22px}.hero p{font-size:14px;max-width:400px}.stats{margin-top:22px}.stats strong{font-size:47px}.layout{grid-template-columns:1fr;gap:15px}.tree-card{min-height:550px}.tree-stage{min-height:540px}.tree-svg{width:min(100%,380px);max-height:540px;margin-bottom:24px}.side{padding:23px}.zone-card,.board-section,.wall-section{margin-top:15px;padding:20px}.board-section-head{align-items:flex-start;flex-direction:column}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.zone-note{min-height:140px;padding:23px 13px 14px}.stats-grid{gap:8px}.metric{padding:13px 11px}.metric-value{font-size:27px}.metric-value.text{font-size:16px}.brand{font-size:11px}.board-modal-head{padding:19px}.board-notes{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));padding:16px;gap:13px}.board-toolbar{padding:10px 17px}.wall-head{align-items:flex-start;flex-direction:column}.wall-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px}.wall-note{padding:16px} }
+      @media(max-width:760px) { .wrap{padding:17px 15px 40px} header{padding-bottom:18px}.season{font-size:11px}.hero{padding:15px 0 22px}.hero p{font-size:14px;max-width:400px}.stats{margin-top:22px}.stats strong{font-size:47px}.layout{grid-template-columns:1fr;gap:15px}.tree-card{min-height:550px}.tree-stage{min-height:540px}.tree-svg{width:min(100%,440px);max-height:620px;margin-bottom:24px}.side{padding:23px}.zone-card,.board-section,.wall-section{margin-top:15px;padding:20px}.board-section-head{align-items:flex-start;flex-direction:column}.board-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}.zone-note{min-height:140px;padding:23px 13px 14px}.stats-grid{gap:8px}.metric{padding:13px 11px}.metric-value{font-size:27px}.metric-value.text{font-size:16px}.brand{font-size:11px}.board-modal-head{padding:19px}.board-notes{grid-template-columns:repeat(auto-fill,minmax(165px,1fr));padding:16px;gap:13px}.board-toolbar{padding:10px 17px}.wall-head{align-items:flex-start;flex-direction:column}.wall-grid{grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:13px}.wall-note{padding:16px} }
       @media(prefers-reduced-motion:reduce) { *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important} }
     </style>
   </head>
@@ -169,7 +169,7 @@
         <section class="card tree-card" aria-label="Community prayer tree">
           
           <div class="tree-stage"><div class="stars" aria-hidden="true"><i style="--x:14%;--y:23%;--size:9px;--color:#f3d68c"></i><i style="--x:77%;--y:16%;--size:6px;--color:#f3e6be"></i><i style="--x:88%;--y:48%;--size:9px;--color:#f3bd75"></i><i style="--x:28%;--y:69%;--size:6px;--color:#f3e6be"></i><i style="--x:68%;--y:77%;--size:7px;--color:#f3d68c"></i><i style="--x:48%;--y:31%;--size:6px;--color:#f3e6be"></i><i style="--x:9%;--y:54%;--size:9px;--color:#f3bd75"></i></div>
-            <svg class="tree-svg" id="community-tree" viewBox="-150 -260 1328 1900" role="img" aria-label="A Christmas tree filling with color from bottom to top as the community shares notes">
+            <svg class="tree-svg" id="community-tree" viewBox="-75 -260 1178 1900" role="img" aria-label="A Christmas tree filling with color from bottom to top as the community shares notes">
               <defs>
                 <filter id="tree-silhouette" color-interpolation-filters="sRGB">
                   <feColorMatrix type="matrix" values="0 0 0 0 0.12 0 0 0 0 0.25 0 0 0 0 0.16 0 0 0 1 0" />
@@ -287,7 +287,7 @@
       }
       function render(){
         const progress=Math.min(prayers.length/100,1);
-        const scale=.74+progress*.42;
+        const scale=.9+progress*.26;
         const tree=document.getElementById('community-tree');
         const count=document.getElementById('tree-note-count');
         const countText=prayers.length.toLocaleString();
@@ -295,7 +295,7 @@
         count.setAttribute('font-size',String(Math.max(34,52-Math.max(0,countText.length-2)*6)));
         tree.classList.toggle('tree-complete',progress>=1);
         document.getElementById('tree-shape').style.transform=`scale(${scale})`;
-        document.querySelector('.tree-stage').style.minHeight=`${500+progress*193}px`;
+        const compact=window.matchMedia('(max-width:760px)').matches; document.querySelector('.tree-stage').style.minHeight=compact?`${540+progress*140}px`:`${600+progress*160}px`;
         document.getElementById('tree-stage-label').textContent=progress>=1?'Fully colored · ornaments glowing':`${Math.round(progress*100)}% to full color`;
         animateTreeReveal(progress);
         renderWall();
