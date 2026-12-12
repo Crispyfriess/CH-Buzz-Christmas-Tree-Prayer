@@ -163,7 +163,7 @@
       <section class="hero"><h1>What are you having faith for?</h1><p>What are you having faith for this season? Write it down and watch UR's Christmas tree light up!</p><div class="stats"><strong id="prayer-count">0</strong><span>prayers &amp; wishes shared</span></div></section>
       <main class="layout">
         <section class="card tree-card" aria-label="Community prayer tree">
-          <div class="card-heading"><div><h2>Growing together</h2><p>Color fills from the bottom</p></div><div class="live-pill">✦ &nbsp;OUR COMMUNITY</div></div>
+          
           <div class="tree-stage"><div class="stars"></div>
             <svg class="tree-svg" id="community-tree" viewBox="-150 -260 1328 1900" role="img" aria-label="A Christmas tree filling with color from bottom to top as the community shares notes">
               <defs>
@@ -204,7 +204,7 @@
           </div>
         </section>
         <section class="card side">
-          <div><h2>Add a prayer or wish</h2><p class="sub">Share a prayer for someone or add a Christmas wish to our community wall.</p></div>
+          
           <form id="prayer-form">
             <div><label for="name">Your name</label><input id="name" name="name" maxlength="48" autocomplete="name" placeholder="How should we know you?" required /></div>
             <div><label for="zone">Your zone</label><input id="zone" name="zone" maxlength="48" autocomplete="address-level2" placeholder="e.g. ZA, SD, ZP" required /></div>
@@ -218,11 +218,6 @@
       <section class="card wall-section" aria-labelledby="wall-heading">
         <div class="wall-head"><div><h2 id="wall-heading">The prayer &amp; wish wall</h2></div><span class="live-pill">✦ &nbsp;<span id="wall-total">0 NOTES</span></span></div>
         <div class="wall-controls">
-          <div class="wall-filters" role="group" aria-label="Filter community notes">
-            <button type="button" class="wall-filter active" data-filter="all" aria-pressed="true">All</button>
-            <button type="button" class="wall-filter" data-filter="prayer" aria-pressed="false">Prayers</button>
-            <button type="button" class="wall-filter" data-filter="wishlist" aria-pressed="false">Wishes</button>
-          </div>
           <input class="wall-search" id="wall-zone-search" type="search" aria-label="Search by zone" placeholder="Search by zone, e.g. ZA" />
         </div>
         <div class="wall-grid" id="community-wall" aria-live="polite"></div>
