@@ -208,10 +208,10 @@
         <section class="card side">
           
           <form id="prayer-form">
-            <div><label for="name">Your name</label><input id="name" name="name" maxlength="48" autocomplete="name" placeholder="How should we know you?" required /></div>
-            <div><label for="zone">Your zone</label><input id="zone" name="zone" maxlength="48" autocomplete="address-level2" placeholder="e.g. ZA, SD, ZP" required /></div>
+            <div><label for="name">Your name</label><input id="name" name="name" maxlength="48" autocomplete="name" required /></div>
+            <div><label for="zone">Your zone</label><input id="zone" name="zone" maxlength="48" autocomplete="address-level2" required /></div>
             <input type="hidden" name="kind" value="prayer" />
-            <div><label id="message-label" for="prayer">What are you having faith for?</label><textarea id="prayer" name="prayer" maxlength="500" placeholder="Share a prayer or hope…" required></textarea><div class="hint">Your name, zone, and message will appear on the community wall.</div></div>
+            <div><label id="message-label" for="prayer">What are you having faith for?</label><textarea id="prayer" name="prayer" maxlength="500" required></textarea><div class="hint">Your name, zone, and message will appear on the community wall.</div></div>
             <button class="submit" type="submit">Add to the tree <span aria-hidden="true">✦</span></button>
             <p class="notice">Please share only what you’re comfortable making public.</p>
           </form>
@@ -220,7 +220,7 @@
       <section class="card wall-section" aria-labelledby="wall-heading">
         <div class="wall-head"><div><h2 id="wall-heading">UR Spiritual Wishlist</h2></div></div>
         <div class="wall-controls">
-          <input class="wall-search" id="wall-zone-search" type="search" aria-label="Search by zone" placeholder="Search by zone, e.g. ZA" />
+          <input class="wall-search" id="wall-zone-search" type="search" aria-label="Search by zone" />
         </div>
         <div class="wall-grid" id="community-wall" aria-live="polite"></div>
       </section>
