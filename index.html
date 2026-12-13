@@ -203,7 +203,7 @@
                 <g transform="translate(856 1322)"><path class="tree-sparkle" style="--delay:-.9s" d="M0-10 2.2-2.2 10 0 2.2 2.2 0 10-2.2 2.2-10 0-2.2-2.2Z" /></g>
               </g>
             </svg>
-            <div class="tree-foot" id="tree-stage-label">0 hopes shared</div>
+            <div class="tree-foot" id="tree-stage-label">0 prayers shared</div>
           </div>
         </section>
         <section class="card side">
@@ -291,7 +291,7 @@
         tree.classList.toggle('tree-complete',progress>=1);
         document.getElementById('tree-shape').style.transform=`scale(${scale})`;
         const compact=window.matchMedia('(max-width:760px)').matches; document.querySelector('.tree-stage').style.minHeight=compact?`${540+progress*140}px`:`${760+progress*180}px`;
-        document.getElementById('tree-stage-label').textContent=`${countText} ${prayers.length===1?'hope':'hopes'} shared`;
+        document.getElementById('tree-stage-label').textContent=`${countText} ${prayers.length===1?'prayer':'prayers'} shared`;
         animateTreeReveal(progress);
         renderWall();
       }
